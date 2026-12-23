@@ -52,10 +52,7 @@ PowerShellVersion = '7.4'
 
 # Modules that must be imported into the global environment prior to importing this module
 # RequiredModules = @()
-# RequiredModules = @('TfPlanVisualizer')
-RequiredModules = @(
-    @{ModuleName = 'TfPlanVisualizer'; RequiredVersion = '1.0.1'; GUID = 'b5ba07d2-c894-48bc-9129-c35ad3e9a955'}
-)
+RequiredModules = @('TfPlanVisualizer')
 
 # Assemblies that must be loaded prior to importing this module
 # RequiredAssemblies = @()
@@ -182,7 +179,6 @@ PrivateData = @{
 
         # Prerelease string of this module
         # Prerelease = ''
-        Prerelease = 'alpha-1'
 
         # Flag to indicate whether the module requires explicit user acceptance for install/update/save
         # RequireLicenseAcceptance = $false
