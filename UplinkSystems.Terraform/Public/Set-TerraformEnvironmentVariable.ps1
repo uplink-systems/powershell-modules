@@ -6,12 +6,12 @@ function Set-TerraformEnvironmentVariable {
 		The function configures one or more Terraform-related user environment variables (e.g. provider variables).
 		It is possible to set or unset each of the variables.
 		.PARAMETER EnvironmentVariables [HashTable]
-		The mandatory parameter $EnvironmentVariables specifies a hash table of variables to configure.
+		The parameter -EnvironmentVariables specifies a hash table of variables to configure.
 		To add variables configure a valid variable name and a valid value.
 		To remove variables configure a valid variable name but a value '$null'.
-		.PARAMETER System [Switch]]
-		The optional switch parameter $System specifies if the environment variable shall be set as system variable
-		instead of user variable.
+		.PARAMETER System [Switch]
+		The arameter -System specifies if the environment variable shall be set as system variable instead of user
+		variable.
 		Default: $false
 		.EXAMPLE
 		$EnvironmentVariables = @{
@@ -32,17 +32,17 @@ function Set-TerraformEnvironmentVariable {
 	begin {
 		[Array]$Preferences = $ErrorActionPreference,$WarningPreference,$InformationPreference
         $ErrorActionPreference = 'SilentlyContinue'
-		if (($System) -and (Test-TerraformRunningAsAdmin -ne $true)) {
-			Write-Host -Object "`nSpecified to create 'System' variables but session is not running as Administrator..." -ForegroundColor DarkGray -NoNewline
+		if (($System.IsPresent) -and (Test-TerraformRunningAsAdmin -ne $true)) {
+			Write-Host -Object "`nSpecified to create 'System' variables but session is not running as Administrator... " -ForegroundColor DarkGray -NoNewline
 			Write-Host -Object "Creating 'User' variables instead..." -ForegroundColor DarkGray
-			$System = $false
+			[Switch]$System = $false
 		}
 	}
 	process {
 		foreach ($EnvironmentVariable in $EnvironmentVariables.GetEnumerator()) {
 			Write-Host -Object "Configuring environment variable: " -ForegroundColor DarkGray -NoNewline
-			Write-Host -Object "$($EnvironmentVariable.Name)..." -ForegroundColor White
-			if ($System) {
+			Write-Host -Object "$($EnvironmentVariable.Name)... " -ForegroundColor White -NoNewline
+			if ($System.IsPresent) {
 				[Environment]::SetEnvironmentVariable($($EnvironmentVariable.Name), $($EnvironmentVariable.Value), [System.EnvironmentVariableTarget]::Machine)
 			} else {
 				[Environment]::SetEnvironmentVariable($($EnvironmentVariable.Name), $($EnvironmentVariable.Value), [System.EnvironmentVariableTarget]::User)

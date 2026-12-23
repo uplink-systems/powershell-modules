@@ -12,7 +12,7 @@
 RootModule = 'UplinkSystems.Terraform.psm1'
 
 # Version number of this module.
-ModuleVersion = '1.5.0'
+ModuleVersion = '2.0.0'
 
 # Supported PSEditions
 # CompatiblePSEditions = @()
@@ -30,7 +30,7 @@ CompanyName = 'Andreas Schreiner IT Services'
 Copyright = '© 2026 Andreas Schreiner IT Services, All rights reserved.'
 
 # Description of the functionality provided by this module
-Description = 'Uplink Systems Terraform Module'
+Description = 'Uplink Systems Terraform Module - command wrapping, version management and more fancy stuff!'
 
 # Minimum version of the PowerShell engine required by this module
 PowerShellVersion = '7.4'
@@ -52,6 +52,10 @@ PowerShellVersion = '7.4'
 
 # Modules that must be imported into the global environment prior to importing this module
 # RequiredModules = @()
+# RequiredModules = @('TfPlanVisualizer')
+RequiredModules = @(
+    @{ModuleName = 'TfPlanVisualizer'; RequiredVersion = '1.0.1'; GUID = 'b5ba07d2-c894-48bc-9129-c35ad3e9a955'}
+)
 
 # Assemblies that must be loaded prior to importing this module
 # RequiredAssemblies = @()
@@ -69,7 +73,8 @@ PowerShellVersion = '7.4'
 # NestedModules = @()
 
 # Functions to export from this module, for best performance, do not use wildcards and do not delete the entry, use an empty array if there are no functions to export.
-FunctionsToExport = 'Get-TerraformApplicationReleaseNumber',
+FunctionsToExport = 'Convert-TerraformPlanToTerraformGraph',
+                    'Get-TerraformApplicationReleaseNumber',
                     'Install-TerraformApplicationVersion',
                     'Invoke-TerraformApply',
                     'Invoke-TerraformCustom',
@@ -81,6 +86,7 @@ FunctionsToExport = 'Get-TerraformApplicationReleaseNumber',
                     'Invoke-TerraformValidate',
                     'Invoke-TerraformWorkingDirectoryCleanup',
                     'New-TerraformCloudOrganization',
+                    'New-TerraformPlanHtmlReport',
                     'New-TerraformProject',
                     'Set-TerraformApplicationActiveVersion',
                     'Set-TerraformEnvironmentVariable',
@@ -96,7 +102,8 @@ CmdletsToExport = @()
 # VariablesToExport = @()
 
 # Aliases to export from this module, for best performance, do not use wildcards and do not delete the entry, use an empty array if there are no aliases to export.
-AliasesToExport =   'Get-TfApplicationReleaseNumber',
+AliasesToExport =   'Convert-TfPlanToTfGraph',
+                    'Get-TfApplicationReleaseNumber',
                     'Install-TfApplicationVersion',
                     'Invoke-TfApply',
                     'Invoke-TfCustom',
@@ -108,6 +115,7 @@ AliasesToExport =   'Get-TfApplicationReleaseNumber',
                     'Invoke-TfValidate',
                     'Invoke-TfWorkingDirCleanup',
                     'New-TfCloudOrganization',
+                    'New-TfPlanHtmlReport',
                     'New-TfProject',
                     'Set-TfApplicationActiveVersion',
                     'Set-TfEnvironmentVariable',
@@ -130,6 +138,7 @@ FileList =          'UplinkSystems.Terraform.psd1',
                     'Private\Get-TerraformApplicationDefaultRootPath.ps1',
                     'Private\Test-TerraformRunningAsAdmin.ps1',
                     'Private\Test-TerraformWorkingDirectory.ps1',
+                    'Public\Convert-TerraformPlanToTerraformGraph.ps1',
                     'Public\Get-TerraformApplicationReleaseNumber.ps1',
                     'Public\Install-TerraformApplicationVersion.ps1',
                     'Public\Invoke-TerraformApply.ps1',
@@ -142,6 +151,7 @@ FileList =          'UplinkSystems.Terraform.psd1',
                     'Public\Invoke-TerraformValidate.ps1',
                     'Public\Invoke-TerraformWorkingDirectoryCleanup.ps1',
                     'Public\New-TerraformCloudOrganization.ps1',
+                    'Public\New-TerraformPlanHtmlReport.ps1',
                     'Public\New-TerraformProject.ps1',
                     'Public\Set-TerraformApplicationActiveVersion.ps1',
                     'Public\Set-TerraformEnvironmentVariable.ps1',
@@ -172,6 +182,7 @@ PrivateData = @{
 
         # Prerelease string of this module
         # Prerelease = ''
+        Prerelease = 'alpha-1'
 
         # Flag to indicate whether the module requires explicit user acceptance for install/update/save
         # RequireLicenseAcceptance = $false

@@ -3,17 +3,15 @@ function New-TerraformCloudOrganization {
         .SYNOPSIS
         Create a new organization in the Terraform Cloud service.
         .Description
-        The function creates a new organization in the Terraform Cloud service. A token for
-        authentication is required.
-        .PARAMETER Name [string]
-		The mandatory parameter $Name represents the display name of the Terraform cloud
-        organization to create.
-        .PARAMETER Email [string]
-		The mandatory parameter $Email represents the administrator's email address of the
-        person that will manage the organization.
-        .PARAMETER Token [string]
-		The mandatory parameter $Token represents the API token to use for authentication
-        agains the Terraform cloud.
+        The function creates a new organization in the Terraform Cloud service. A token for authentication
+        is required.
+        .PARAMETER Name [String]
+		The parameter -Name represents the display name of the Terraform cloud organization to create.
+        .PARAMETER Email [String]
+		The parameter -Email represents the administrator's email address of the person that will manage
+        the organization.
+        .PARAMETER Token [String]
+		The parameter -Token represents the API token to use for authentication against Terraform cloud.
         .EXAMPLE
         New-TerraformCloudOrganization -Name $ENV:TF_CLOUD_ORGANIZATON -Email name@domain.com -Token $ENV:TF_CLOUD_TOKEN
         .EXAMPLE
@@ -22,9 +20,9 @@ function New-TerraformCloudOrganization {
     [CmdletBinding(HelpUri='https://github.com/uplink-systems/powershell-modules/UplinkSystems.Terraform')]
 	[Alias('New-TfCloudOrganization')]
     param (
-        [Parameter(Position=0,Mandatory=$true)] [string] $Name,
-        [Parameter(Position=1,Mandatory=$true)] [string] $Email,
-        [Parameter(Position=2,Mandatory=$true)] [string] $Token
+        [Parameter(Position=0,Mandatory=$true)] [String] $Name,
+        [Parameter(Position=1,Mandatory=$true)] [String] $Email,
+        [Parameter(Position=2,Mandatory=$true)] [String] $Token
     )
     $Uri = 'https://app.terraform.io/api/v2/organizations'
     $ContentType = 'application/vnd.api+json'

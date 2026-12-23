@@ -5,9 +5,11 @@
 The module **UplinkSystems.Terraform** provides PowerShell functions for the following tasks:
 * manage installation of Terraform executable where software distribution or package manager like MECM or Chocolatey is not available  
 * manage Terraform projects from PowerShell scripts where Azure DevOps pipelining or GitHub Actions is not available for automation  
+* manage fancy supporting tasks for Terraform projects  
   
 To achieve this goal the module contains the following public functions that can be used with its parameters to automate Terraform project commands:  
   
+* <code>Convert-TerraformPlanToTerraformGraph</code>
 * <code>Get-TerraformApplicationReleaseNumber</code>
 * <code>Install-TerraformApplicationVersion</code>
 * <code>Invoke-TerraformApply</code>
@@ -20,8 +22,9 @@ To achieve this goal the module contains the following public functions that can
 * <code>Invoke-TerraformValidate</code>
 * <code>Invoke-TerraformWorkingDirectoryCleanup</code>
 * <code>New-TerraformCloudOrganization</code>
+* <code>New-TerraformPlanHtmlReport</code>
 * <code>New-TerraformProject</code>
-* <code>Set-TerraformApplicationVersion</code>
+* <code>Set-TerraformApplicationActiveVersion</code>
 * <code>Set-TerraformEnvironmentVariable</code>
 * <code>Stop-TerraformProcess</code>
 * <code>Test-TerraformRequirement</code>
@@ -40,7 +43,24 @@ The module is currently intended to run on Windows operating systems only.
 | <a name="requirement_powershell"></a> [PowerShell](#requirement\_powershell) | >= 7.4.0 |
 
 ### Release Notes
+  
+#### 2.0.0
 
+BREAKING CHANGES:
+* All functions that invoke a terraform command have been redesigned. Most commands should continue to work because changes affect the implementation of new parameters and options primarily. Nevertheless, especially <code>bool</code> parameters have been changed to <code>switch</code> parameters in some cases, e.g. old <code>Invoke-TerraformInit -Upgrade $true</code> is now <code>Invoke-TerraformInit -Upgrade</code> only. Please refer to the comment-based help of the functions!  
+  
+NEW FEATURES:
+* Strict-Mode version 3.0 enabled for module
+* Added default variables and values to module file and functions
+* New module function: <code>Convert-TerraformPlanToTerraformGraph</code>
+* New module function: <code>New-TerraformPlanHtmlReport</code>  
+The function ruses the external PowerShell module 'TfPlanVisualizer' developed by Jordan Walker, which has been added to the module manifest as required module.  
+https://www.powershellgallery.com/packages/TfPlanVisualizer
+  
+IMPROVEMENTS:
+* Added installing of ARM64 Terraform versions to <code>Install-TerraformApplicationVersion</code>.
+* Added handling of ARM64 Terraform versions to <code>Set-TerraformApplicationActiveVersion</code>.
+  
 #### 1.5.0
 
 NEW FEATURES:  

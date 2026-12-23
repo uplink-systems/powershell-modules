@@ -6,10 +6,17 @@ function Uninstall-TerraformApplicationVersion {
         The function removes a specific version of Terraform from the local multi-version
         library folder.
         .PARAMETER Version [String]
-        The mandatory parameter -Version specifies the version number of Terraform to remove.
+        The parameter -Version specifies the version number of Terraform to remove.
         .PARAMETER AllVersionsExceptLast [Int32]
-        The mandatory parameter -AllVersionsExceptLast specifies a number of last versions
-        to remain installed. The function removes all other versions.
+        The parameter -AllVersionsExceptLast specifies a number of last versions to remain
+        installed. The function removes all other versions.
+        .PARAMETER TerraformAppRootPath [String]
+        The parameter -TerraformAppRootPath specifies the Terraform application versions' root
+        directory. Keep it unchanged if the platforms' default paths should be used.
+        Defaults to: $ModuleTerraformAppRootPath
+        .PARAMETER Confirm [Switch]
+        The parameter -Confirm specifies to approve every removal with a confirmation prompt
+        Defaults to: $false
         .INPUTS
         None. You cannot pipe objects to Uninstall-TerraformApplicationVersion.
         .OUTPUTS
@@ -29,10 +36,9 @@ function Uninstall-TerraformApplicationVersion {
         [Int32] $AllVersionsExceptLast,
         [Parameter(Mandatory=$false)]
         [Alias('TfAppRoot','TfPath')]
-        [String] $TerraformAppRootPath = (Get-TerraformApplicationDefaultRootPath),
-        [Parameter(Mandatory=$false)] [Bool] $Confirm = $false
+        [String] $TerraformAppRootPath = $ModuleTerraformAppRootPath,
+        [Parameter(Mandatory=$false)] [Switch] $Confirm
     )
-
     begin {
 		[Array]$Preferences = $ErrorActionPreference,$WarningPreference,$InformationPreference
 		$ErrorActionPreference = 'SilentlyContinue'
@@ -48,7 +54,7 @@ function Uninstall-TerraformApplicationVersion {
                     Start-Sleep -Seconds 1
                     foreach ($UninstallVersion in $UninstallVersions) {
                         Write-Host -Object "Uninstalling Terraform version $($UninstallVersion.Name)... " -NoNewline
-                        Remove-Item -Path (Join-Path -Path $TerraformAppRootPath -ChildPath $($UninstallVersion.Name)) -Recurse -Force -Confirm:$Confirm -ErrorAction Stop
+                        Remove-Item -Path (Join-Path -Path $TerraformAppRootPath -ChildPath $($UninstallVersion.Name)) -Recurse -Force -Confirm:$Confirm.IsPresent -ErrorAction Stop
                         if (-not(Test-Path -Path (Join-Path -Path $TerraformAppRootPath -ChildPath $($UninstallVersion.Name)))) {Write-Host -Object "Success..." -ForegroundColor Green} else {Write-Host -Object "Failed..." -ForegroundColor Red}
                     }
                 }

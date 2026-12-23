@@ -5,8 +5,7 @@ function Stop-TerraformProcess {
 		.DESCRIPTION
 		The function stops all running terraform.exe processes.
 		.PARAMETER TimedOut [Switch]]
-		The optional parameter -TimedOut forces to stop timed out processes running longer
-        than 30 minutes only.
+		The parameter -TimedOut forces to stop timed out processes running longer than 30 minutes only.
 		Default: $false
 		.EXAMPLE
 		Stop-TerraformProcess

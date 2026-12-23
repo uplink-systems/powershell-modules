@@ -7,14 +7,13 @@ function Get-TerraformApplicationReleaseNumber {
         HashiCorp's release website or from GitHub repository. Either the latest stable release
         number or all release numbers are returned.
         .PARAMETER HashiCorp [Switch]
-        The mandatory parameter -HashiCorp forces the function to use HashiCorp's release website
-        as data source.
+        The parameter -HashiCorp forces the function to use HashiCorp's release websiteas data
+        source.
         .PARAMETER GitHub [Switch]
-        The mandatory parameter -GitHub forces the function to use HashiCorp's GitHub repository.
-        as data source.
+        The parameter -GitHub forces the function to use HashiCorp's GitHub repositoryas data
+        source.
         .PARAMETER All [Switch]
-        The optional parameter -All specifies to return all version numbers instead of the latest
-        stable.
+        The parameter -All specifies to return all version numbers instead of the latest stable.
         .OUTPUTS
         System.IO.String
         .EXAMPLE
