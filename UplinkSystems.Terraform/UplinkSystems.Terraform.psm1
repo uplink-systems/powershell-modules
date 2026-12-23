@@ -55,10 +55,6 @@ $Script:ModuleLcid                      = (Get-Culture).LCID     # culture code 
 $Script:ModuleOsType                    = switch -Wildcard ($OSDescription) {"*Windows*" {"windows"};"*Linux*" {"linux"};"*Darwin*" {"darwin"};default {throw "Unsupported OS detected..."}}
 $Script:ModuleOsArchitecture            = switch ($OSArchitecture) {"X64" {"amd64"};"X86" {"386"};"Arm" {"arm"};"Arm64" {"arm64"};default {throw "Unsupported Architecture detected..."}}
 $Script:ModuleOsPlatform                = "{0}_{1}" -f $ModuleOsType,$ModuleOsArchitecture
-# $Script:ModuleAppDataPath               = switch -Wildcard ($OSDescription) {"*Windows*" {(Join-Path -Path $ENV:LOCALAPPDATA -ChildPath $ModuleName)};"*Linux*" {(Join-Path -Path "$HOME/.config" -ChildPath $ModuleName)};"*Darwin*" {(Join-Path -Path "$HOME/.config" -ChildPath $ModuleName)}}
-# $Script:ModuleLogPath                   = (Join-Path -Path $ModuleAppDataPath -ChildPath "log")
-# $Script:ModuleLogFilePath               = (Join-Path -Path $ModuleLogPath -ChildPath ('{0}_{1}.log' -f $ModuleName,(Get-Date -Format 'yyyyMMddHHmmss')))
-# $Script:ModuleOutPath                   = (Join-Path -Path $ModuleAppDataPath -ChildPath "out")
 $Script:ModuleTempPath                  = [System.IO.Path]::GetTempPath()
 
 # configure variables/parameter and default values for the module: specific...
@@ -68,13 +64,6 @@ $Script:ModuleTerraformToolsRootPath    = switch -Wildcard ($OSDescription) {"*W
 $Script:ModuleTerraformReleasesUri      = 'https://releases.hashicorp.com/terraform'
 $Script:ModuleTerraformPlanFile         = "tfplan.plan"
 $Script:ModuleTerraformGraphFile        = "tfplan.tfgraph"
-# $Script:ModuleHashiCorpPgpKeyId         = '0x34365D9472D7468F'f
-# $Script:ModuleHashiCorpPgpKeyServer     = 'keyserver.ubuntu.com'
-
-# create module directories
-# if (-not(Test-Path -Path $ModuleAppDataPath)) {New-Item -Path $ModuleAppDataPath -Type Directory -Force}
-# if (-not(Test-Path -Path $ModuleLogPath)) {New-Item -Path $ModuleLogPath -Type Directory -Force}
-# if (-not(Test-Path -Path $ModuleOutPath)) {New-Item -Path $ModuleOutPath -Type Directory -Force}
 
 # complete importing module: set window title and output info message to console...
 $ModuleManifestHashTable = Import-PowerShellDataFile -Path $ModuleManifest
